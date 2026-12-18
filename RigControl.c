@@ -944,7 +944,7 @@ int Rig_CommandEx(struct RIGPORTINFO * PORT, struct RIGINFO * RIG, TRANSPORTENTR
 
 				if (RIG->ScanStopped == 0)
 				{
-					SetWindowText(RIG->hSCAN, "S");
+					MySetWindowText(0, RIG->hSCAN, "S");
 					RIG->WEB_SCAN = 'S';
 				}
 				sprintf(Command, "Ok\r");
@@ -1020,6 +1020,8 @@ int Rig_CommandEx(struct RIGPORTINFO * PORT, struct RIGINFO * RIG, TRANSPORTENTR
 	
 		RIG->PollCounter = 50;		// Dont read freq for 5 secs in case clash with Poll
 	}
+	else
+		RIG->Session = -1;
 
 	if (_stricmp(FreqString, "TUNE") == 0)
 	{
@@ -3161,8 +3163,8 @@ BOOL RigWriteCommBlock(struct RIGPORTINFO * PORT)
 
 			if (RIG->RIGOK)
 			{
-				SetWindowText(RIG->hFREQ, "Port Closed");
-				SetWindowText(RIG->hMODE, "----------");
+				MySetWindowText(0, RIG->hFREQ, "Port Closed");
+				MySetWindowText(0, RIG->hMODE, "----------");
 				strcpy(RIG->WEB_FREQ, "-----------");;
 				strcpy(RIG->WEB_MODE, "------");
 			}
@@ -3464,9 +3466,6 @@ VOID ICOMPoll(struct RIGPORTINFO * PORT)
 		strcpy(RIG->WEB_FREQ, "-----------");
 		SetWindowText(RIG->hMODE, "------");
 		strcpy(RIG->WEB_MODE, "------");
-
-//		SetWindowText(RIG->hFREQ, "145.810000");
-//		SetWindowText(RIG->hMODE, "RTTY/1");
 
 		PORT->Rigs[PORT->CurrentRig].RIGOK = FALSE;
 
@@ -5489,7 +5488,11 @@ void DecodeCM108(int Port, char * ptr)
 		cur_dev = devs;
 		while (cur_dev)
 		{
-			wcstombs(product, cur_dev->product_string, 255);
+			product[0] = 0;
+
+			if(cur_dev->product_string)
+				wcstombs(product, cur_dev->product_string, 255);
+			
 			if (cur_dev->serial_number)
 				wcstombs(sernum, cur_dev->serial_number, 255);
 
@@ -7733,6 +7736,9 @@ WaitAgain:
 
 VOID PTTCATThread(void * Param)
 {
+
+#ifndef FREEBSD
+
 	struct RIGINFO * RIG = 	(struct RIGINFO *)Param;
 	EndPTTCATThread = FALSE;
 
@@ -7773,6 +7779,7 @@ VOID PTTCATThread(void * Param)
     close(fd);
 	EndPTTCATThread = FALSE; 
 	return;
+#endif
 
 }
 

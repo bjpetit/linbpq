@@ -1285,7 +1285,7 @@ along with LinBPQ/BPQ32.  If not, see http://www.gnu.org/licenses
 //	Fix overwriting application alias (83)
 
 
-//  Version 6.0.26.?
+//  Version 6.0.26.1 October 2026
 
 //	Fix for compiling with gcc15 (2)
 //	Fix possble stuck L2 session caused by window being set to zero (3)
@@ -1346,6 +1346,17 @@ along with LinBPQ/BPQ32.  If not, see http://www.gnu.org/licenses
 //	Log outpur from running disconnect script (41)
 //	Prevent Rigcontrol scan from changing frequency when PTT is active (41)
 //	Fix possible race condition on kiss tcp port startup (42)
+
+//  Version 6.0.27.?
+
+//	Fix occasional Semaphore lock on VARA scanning (2) 
+//	Remove extra 4 bytes on AGW monitor frames on 64 bit builds (2)
+//	Fix possible overflow in Web Terminal URL handling (2)
+//	Prevent overflow in Mode/Freq report (4)
+//	Fix case of NodeDebuglog (4)
+//	Fix ARDOP reporting of connection lost (5)
+//	Fix running on 32 bit systems with 64 bit time_t (6)
+//	Fixes for NetBSD/FreeBSD builds (7)
 
 #define CKernel
 

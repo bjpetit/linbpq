@@ -2098,7 +2098,8 @@ int InnerProcessHTTPMessage(struct ConnectionInfo * conn)
 
 				conn->WebSocks = 1;
 				strlop(&URL[4], ' ');
-				strcpy(conn->WebURL, &URL[4]);
+				if (strlen(&URL[4]) < 63)
+					strcpy(conn->WebURL, &URL[4]);
 
 				ReplyLen = sprintf(Reply, ReplyMsg, Hash64);
 			
@@ -2107,7 +2108,6 @@ int InnerProcessHTTPMessage(struct ConnectionInfo * conn)
 
 			}
 		}
-
 
 		ptr = strstr(URL, " HTTP");
 
@@ -3655,7 +3655,7 @@ doHeader:
 
 				if (strstr(Context, "NodeDebug"))
 				{
-					sprintf(Name, "NodeDebugLog_%02d%02d%02d.log",
+					sprintf(Name, "NodeDebuglog_%02d%02d%02d.log",
 						tm->tm_year - 100, tm->tm_mon+1, tm->tm_mday);
 
 					CloseDebugLog();

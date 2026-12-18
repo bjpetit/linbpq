@@ -45,7 +45,7 @@ ifeq ($(OS_NAME),FreeBSD)
     LDFLAGS = -Xlinker -Map=output.map -L/usr/local/lib -lrt -liconv -lutil -lexecinfo
 
 all: CFLAGS = -DLINBPQ  -MMD -g -fcommon -fasynchronous-unwind-tables $(EXTRA_CFLAGS)	
-all: LIBS =  -lminiupnpc -lm -lz -lpthread -lconfig -lpcap	                       
+all: LIBS =  -lminiupnpc -lm -lz -lpthread -lconfig -lpcap -lexecinfo	                       
 all: linbpq
 
 endif

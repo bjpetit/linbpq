@@ -861,7 +861,7 @@ VOID DISPLAYCIRCUIT(TRANSPORTENTRY * L4, char * Buffer)
 		ConvFromAX25(L4->L4USER, Normcall);
 		strlop(Normcall, ' ');
 
-		if (LINK &&LINK->LINKPORT)
+		if (LINK && LINK->LINKPORT)
 			sprintf(Buffer, "%s %d(%s)", "Uplink", LINK->LINKPORT->PORTNUMBER, Normcall);
 
 		return;
@@ -870,7 +870,7 @@ VOID DISPLAYCIRCUIT(TRANSPORTENTRY * L4, char * Buffer)
 
 		LINK = L4->L4TARGET.LINK;
 
-		if (LINK == NULL)
+		if (LINK == NULL || LINK->LINKPORT == NULL)
 			return;
 
 		ConvFromAX25(LINK->OURCALL, Normcall);

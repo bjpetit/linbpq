@@ -385,7 +385,11 @@ BOOL CtrlHandler(DWORD fdwCtrlType)
 
 #include <execinfo.h>
 #include <signal.h>
+#ifdef FREEBSD
+#include <execinfo.h>
+#else
 #include <backtrace.h>
+#endif
 
 static struct backtrace_state *state;
 static char ** lines;
@@ -457,6 +461,8 @@ static void segvhandler(int sig)
 	// backtrace_symbols produces an array of the old style records but isn't signal safe.
 	// Easiest probably to always print that and add source info if possible
 
+#ifndef FREEBSD
+
 	lines = backtrace_symbols(array, size);
 
 	Debugprintf(msg);
@@ -467,6 +473,8 @@ static void segvhandler(int sig)
 		backtrace_pcinfo(state, (uintptr_t)array[n], full_callback, error_callback, NULL);
 	}
 	 
+#endif
+
 	hookNodeClosing("sigsegv");
 	Sleep(500);
 
@@ -490,12 +498,13 @@ static void abrthandler(int sig)
     write(STDOUT_FILENO, msg, strlen(msg));
     backtrace_symbols_fd(array, size, STDOUT_FILENO);
 
+#ifndef FREEBSD
 	printf("\n");
 	printf("\n");
 	backtrace_print(state, 0, stdout);
 
 	backtrace_print(state, 0, stderr);
-
+#endif
 	hookNodeClosing("sigabrt");
 	Sleep(500);
 
@@ -1285,9 +1294,9 @@ int main(int argc, char * argv[])
 
 
 #else
-
+#ifndef FREEBSD
 	state = backtrace_create_state(argv[0], 0, error_callback, NULL);
-
+#endif
 	signal(SIGSEGV, segvhandler);
 	signal(SIGABRT, abrthandler);
 
@@ -1311,8 +1320,6 @@ int main(int argc, char * argv[])
 
 	 printf("G8BPQ AX25 Packet Switch System Version %s %s\n", TextVerstring, Datestring);
 	 printf("%s\n", VerCopyright);
-
-	 printf("%d", sizeof(struct DEST_LIST));
 
 	 NOW = time(NULL);
 	 srand(NOW);

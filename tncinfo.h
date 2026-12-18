@@ -879,7 +879,8 @@ typedef struct TNCINFO
 	char VaraModeSet;				// Have decicded if VarAC mode or not
 	char * VARACMsg;				// to build message from packets
 	int VarACTimer;					// delayed send timer
-	size_t VARACSize;					// malloc'ed size
+	size_t VARACSize;				// malloc'ed size
+	int TNCDebug;					// Extra debug output flag
 
 } *PTNCINFO;
 

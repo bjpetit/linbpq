@@ -474,7 +474,9 @@ VOID REBOOT(TRANSPORTENTRY * Session, char * Bufferptr, char * CmdTail, struct C
 	int j = 0;
 	int k = i/j;
  	
-	//*(ptr) = 0;
+	*(ptr) = 0;
+
+	return;
 
 
 	if (Reboot())

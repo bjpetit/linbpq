@@ -13,7 +13,10 @@ make the code use GetProcAddress rather than LoadLibrary. Without this the refer
 count on BPQ32.dll gets messed up, and the code will not unload cleanly.
 
 */
+
+#ifdef WIN32
 #include "winstdint.h"
+#endif
 
 #ifndef DYNLOADBPQ
 
